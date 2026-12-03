@@ -1,0 +1,6 @@
+{
+  "name": "PrepMate AI - Student Placement Prep System",
+  "description": "AI-Powered Student Placement Preparation System featuring personalized learning roadmaps, skill gap assessments, mock interviews, coding practice, and progress analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

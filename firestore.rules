@@ -1,0 +1,311 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net: Deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Hardened Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 250));
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.targetRole is string
+        && data.targetRole.size() >= 1
+        && data.targetRole.size() <= 120
+        && (!('college' in data) || (data.college is string && data.college.size() <= 160))
+        && (!('degree' in data) || (data.degree is string && data.degree.size() <= 80))
+        && (!('branch' in data) || (data.branch is string && data.branch.size() <= 120))
+        && (!('graduationYear' in data) || (data.graduationYear is string && data.graduationYear.size() <= 20))
+        && (!('targetCompanyTier' in data) || (data.targetCompanyTier is string && data.targetCompanyTier.size() <= 120))
+        && (!('skills' in data) || isValidStringList(data.skills, 30))
+        && (!('dailyGoalMinutes' in data) || (data.dailyGoalMinutes is int && data.dailyGoalMinutes >= 15 && data.dailyGoalMinutes <= 720))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserWorkspace(data, userId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.targetRole is string
+        && data.targetRole.size() >= 1
+        && data.targetRole.size() <= 120
+        && isValidStringList(data.completedProjectIds, 200)
+        && isValidStringList(data.completedProjectDayKeys, 1000)
+        && isValidStringList(data.completedRoadmapDayIds, 200)
+        && isValidStringList(data.completedWeeklyTaskIds, 200)
+        && isValidStringList(data.completedChecklistIds, 100)
+        && isValidStringList(data.solvedProblemIds, 200)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCodingTrackProgress(data, userId, trackId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.trackId is string
+        && data.trackId == trackId
+        && data.trackId.size() >= 1
+        && data.trackId.size() <= 40
+        && isValidStringList(data.solvedIds, 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserQuizResult(data, userId, quizId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.quizId is string
+        && data.quizId == quizId
+        && isValidId(data.quizId)
+        && data.date is string
+        && data.date.size() >= 1
+        && data.date.size() <= 64
+        && data.topic is string
+        && data.topic.size() >= 1
+        && data.topic.size() <= 120
+        && data.totalQuestions is int
+        && data.totalQuestions >= 1
+        && data.totalQuestions <= 200
+        && data.correctCount is int
+        && data.correctCount >= 0
+        && data.correctCount <= data.totalQuestions
+        && data.scorePercentage is int
+        && data.scorePercentage >= 0
+        && data.scorePercentage <= 100
+        && data.timeSpentSeconds is int
+        && data.timeSpentSeconds >= 0
+        && data.timeSpentSeconds <= 86400
+        && isValidStringList(data.strongAreas, 30)
+        && isValidStringList(data.weakAreas, 30)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInterviewEvaluation(evalMap) {
+      return evalMap is map
+        && evalMap.keys().hasAll([
+          'score', 'verdict', 'technicalAccuracy', 'communicationClarity',
+          'missingConcepts', 'strengths', 'modelAnswer'
+        ])
+        && evalMap.keys().hasOnly([
+          'score', 'verdict', 'technicalAccuracy', 'communicationClarity',
+          'missingConcepts', 'strengths', 'modelAnswer'
+        ])
+        && evalMap.score is int
+        && evalMap.score >= 0
+        && evalMap.score <= 100
+        && evalMap.verdict is string
+        && evalMap.verdict.size() <= 120
+        && evalMap.technicalAccuracy is string
+        && evalMap.technicalAccuracy.size() <= 2000
+        && evalMap.communicationClarity is string
+        && evalMap.communicationClarity.size() <= 2000
+        && isValidStringList(evalMap.missingConcepts, 20)
+        && isValidStringList(evalMap.strengths, 20)
+        && evalMap.modelAnswer is string
+        && evalMap.modelAnswer.size() <= 8000;
+    }
+
+    function isValidUserInterviewRecord(data, userId, interviewId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.interviewId is string
+        && data.interviewId == interviewId
+        && isValidId(data.interviewId)
+        && data.timestamp is string
+        && data.timestamp.size() >= 1
+        && data.timestamp.size() <= 64
+        && data.role is string
+        && data.role.size() >= 1
+        && data.role.size() <= 120
+        && data.question is string
+        && data.question.size() >= 1
+        && data.question.size() <= 1000
+        && data.category in ['Technical', 'HR / Behavioral']
+        && data.difficulty in ['Easy', 'Medium', 'Hard']
+        && data.studentAnswer is string
+        && data.studentAnswer.size() <= 8000
+        && isValidInterviewEvaluation(data.evaluation)
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Strictly Scoped User Collections
+    match /users/{userId} {
+      // Private PII Profile (no list access; strictly owner get/create/update)
+      match /private/profile {
+        allow get: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId)
+          && isOwner(userId)
+          && incoming().keys().hasAll(['uid', 'email', 'name', 'targetRole', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly([
+            'uid', 'email', 'name', 'college', 'degree', 'branch',
+            'graduationYear', 'targetRole', 'targetCompanyTier',
+            'skills', 'dailyGoalMinutes', 'createdAt', 'updatedAt'
+          ])
+          && isValidUserProfile(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isOwner(userId)
+          && isValidUserProfile(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'college', 'degree', 'branch', 'graduationYear',
+            'targetRole', 'targetCompanyTier', 'skills', 'dailyGoalMinutes', 'updatedAt'
+          ]);
+      }
+
+      // Per-User Learning Workspace (Projects, 30-Day Syllabus, Checklists)
+      match /progress/workspace {
+        allow get: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId)
+          && isOwner(userId)
+          && incoming().keys().hasAll([
+            'uid', 'targetRole', 'completedProjectIds', 'completedProjectDayKeys',
+            'completedRoadmapDayIds', 'completedWeeklyTaskIds',
+            'completedChecklistIds', 'solvedProblemIds', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'uid', 'targetRole', 'completedProjectIds', 'completedProjectDayKeys',
+            'completedRoadmapDayIds', 'completedWeeklyTaskIds',
+            'completedChecklistIds', 'solvedProblemIds', 'createdAt', 'updatedAt'
+          ])
+          && isValidUserWorkspace(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isOwner(userId)
+          && isValidUserWorkspace(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['targetRole', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['completedProjectIds', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['completedProjectDayKeys', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['completedRoadmapDayIds', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['completedWeeklyTaskIds', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['completedChecklistIds', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['solvedProblemIds', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'targetRole', 'completedProjectIds', 'completedProjectDayKeys',
+              'completedRoadmapDayIds', 'completedWeeklyTaskIds',
+              'completedChecklistIds', 'solvedProblemIds', 'updatedAt'
+            ])
+          );
+      }
+
+      // Per-User Coding Track Progress
+      match /codingTracks/{trackId} {
+        allow get: if isValidId(userId) && isValidId(trackId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(trackId)
+          && isOwner(userId)
+          && incoming().keys().hasAll(['uid', 'trackId', 'solvedIds', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['uid', 'trackId', 'solvedIds', 'createdAt', 'updatedAt'])
+          && isValidCodingTrackProgress(incoming(), userId, trackId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(trackId)
+          && isOwner(userId)
+          && isValidCodingTrackProgress(incoming(), userId, trackId)
+          && incoming().uid == existing().uid
+          && incoming().trackId == existing().trackId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['solvedIds', 'updatedAt']);
+      }
+
+      // Per-User Skill Assessment History
+      match /quizResults/{quizId} {
+        allow get: if isValidId(userId) && isValidId(quizId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(quizId)
+          && isOwner(userId)
+          && incoming().keys().hasAll([
+            'uid', 'quizId', 'date', 'topic', 'totalQuestions', 'correctCount',
+            'scorePercentage', 'timeSpentSeconds', 'strongAreas', 'weakAreas', 'createdAt'
+          ])
+          && incoming().keys().hasOnly([
+            'uid', 'quizId', 'date', 'topic', 'totalQuestions', 'correctCount',
+            'scorePercentage', 'timeSpentSeconds', 'strongAreas', 'weakAreas', 'createdAt'
+          ])
+          && isValidUserQuizResult(incoming(), userId, quizId)
+          && incoming().createdAt == request.time;
+      }
+
+      // Per-User Mock Interview History
+      match /interviews/{interviewId} {
+        allow get: if isValidId(userId) && isValidId(interviewId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(interviewId)
+          && isOwner(userId)
+          && incoming().keys().hasAll([
+            'uid', 'interviewId', 'timestamp', 'role', 'question', 'category',
+            'difficulty', 'studentAnswer', 'evaluation', 'createdAt'
+          ])
+          && incoming().keys().hasOnly([
+            'uid', 'interviewId', 'timestamp', 'role', 'question', 'category',
+            'difficulty', 'studentAnswer', 'evaluation', 'createdAt'
+          ])
+          && isValidUserInterviewRecord(incoming(), userId, interviewId)
+          && incoming().createdAt == request.time;
+      }
+    }
+  }
+}

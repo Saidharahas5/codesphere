@@ -1,0 +1,355 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student placement profile isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the authenticated user.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "name": {
+          "type": "string",
+          "description": "Student full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "college": {
+          "type": "string",
+          "description": "College or university name.",
+          "maxLength": 160
+        },
+        "degree": {
+          "type": "string",
+          "description": "Academic degree.",
+          "maxLength": 80
+        },
+        "branch": {
+          "type": "string",
+          "description": "Engineering branch or major.",
+          "maxLength": 120
+        },
+        "graduationYear": {
+          "type": "string",
+          "description": "Graduation year.",
+          "maxLength": 20
+        },
+        "targetRole": {
+          "type": "string",
+          "description": "Selected programming language or placement track.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "targetCompanyTier": {
+          "type": "string",
+          "description": "Target company tier.",
+          "maxLength": 120
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of known skills and frameworks (max 30)."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily study goal in minutes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "email", "name", "targetRole", "createdAt", "updatedAt"]
+    },
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Private per-user learning progress across projects, 30-day syllabus, and checklist.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workspace owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetRole": {
+          "type": "string",
+          "description": "Currently active programming language/track.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "completedProjectIds": {
+          "type": "array",
+          "description": "IDs of projects marked as completed by this user (max 200)."
+        },
+        "completedProjectDayKeys": {
+          "type": "array",
+          "description": "Completed daily steps inside 15-day project checklists (max 1000)."
+        },
+        "completedRoadmapDayIds": {
+          "type": "array",
+          "description": "IDs of completed days in the 30-day syllabus (max 200)."
+        },
+        "completedWeeklyTaskIds": {
+          "type": "array",
+          "description": "IDs of completed weekly phase tasks (max 200)."
+        },
+        "completedChecklistIds": {
+          "type": "array",
+          "description": "IDs of completed 15-day preparation checklist items (max 100)."
+        },
+        "solvedProblemIds": {
+          "type": "array",
+          "description": "IDs of solved general algorithm problems (max 200)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workspace was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when workspace was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "targetRole",
+        "completedProjectIds",
+        "completedProjectDayKeys",
+        "completedRoadmapDayIds",
+        "completedWeeklyTaskIds",
+        "completedChecklistIds",
+        "solvedProblemIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CodingTrackProgress": {
+      "title": "CodingTrackProgress",
+      "description": "Per-user solved problem IDs for a specific programming language track.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Coding track identifier (e.g. python, sql, html).",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "solvedIds": {
+          "type": "array",
+          "description": "Solved coding question IDs for this track (max 300)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when track record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when track record was last updated."
+        }
+      },
+      "required": ["uid", "trackId", "solvedIds", "createdAt", "updatedAt"]
+    },
+    "UserQuizResult": {
+      "title": "UserQuizResult",
+      "description": "Individual skill assessment attempt stored privately for the user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizId": {
+          "type": "string",
+          "description": "Quiz attempt ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date timestamp of attempt.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "topic": {
+          "type": "string",
+          "description": "Assessment language or topic.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions in assessment."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "scorePercentage": {
+          "type": "integer",
+          "description": "Percentage score (0-100)."
+        },
+        "timeSpentSeconds": {
+          "type": "integer",
+          "description": "Time spent in seconds."
+        },
+        "strongAreas": {
+          "type": "array",
+          "description": "Strong skill tags (max 30)."
+        },
+        "weakAreas": {
+          "type": "array",
+          "description": "Weak skill tags (max 30)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when attempt was saved."
+        }
+      },
+      "required": [
+        "uid",
+        "quizId",
+        "date",
+        "topic",
+        "totalQuestions",
+        "correctCount",
+        "scorePercentage",
+        "timeSpentSeconds",
+        "strongAreas",
+        "weakAreas",
+        "createdAt"
+      ]
+    },
+    "UserInterviewRecord": {
+      "title": "UserInterviewRecord",
+      "description": "Mock interview session evaluation saved privately for the user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "interviewId": {
+          "type": "string",
+          "description": "Interview record ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "ISO timestamp of interview.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "role": {
+          "type": "string",
+          "description": "Target programming language or role.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "question": {
+          "type": "string",
+          "description": "Interview question prompt.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Technical", "HR / Behavioral"],
+          "description": "Interview round category."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Hard"],
+          "description": "Question difficulty."
+        },
+        "studentAnswer": {
+          "type": "string",
+          "description": "Student response text.",
+          "maxLength": 8000
+        },
+        "evaluation": {
+          "type": "object",
+          "description": "Structured AI evaluation feedback."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when interview was saved."
+        }
+      },
+      "required": [
+        "uid",
+        "interviewId",
+        "timestamp",
+        "role",
+        "question",
+        "category",
+        "difficulty",
+        "studentAnswer",
+        "evaluation",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile PII isolated strictly to the authenticated user."
+    },
+    "/users/{userId}/progress/workspace": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Private progress state for projects, syllabus, and checklists isolated per user."
+    },
+    "/users/{userId}/codingTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/CodingTrackProgress" },
+      "description": "Solved coding problem IDs per language track isolated per user."
+    },
+    "/users/{userId}/quizResults/{quizId}": {
+      "schema": { "$ref": "#/entities/UserQuizResult" },
+      "description": "Skill assessment results isolated per user."
+    },
+    "/users/{userId}/interviews/{interviewId}": {
+      "schema": { "$ref": "#/entities/UserInterviewRecord" },
+      "description": "Mock interview evaluations isolated per user."
+    }
+  }
+}

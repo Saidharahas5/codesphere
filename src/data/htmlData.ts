@@ -1,0 +1,227 @@
+// HTML 30-Day Syllabus, 90 Coding Practice Questions & 9 Hands-on Capstone Projects
+
+export interface HtmlSyllabusDay {
+  dayNum: number;
+  title: string;
+  level: 'Beginner' | 'Intermediate' | 'Advanced';
+  topics: [string, string, string];
+}
+
+export const HTML_30_DAY_SYLLABUS: HtmlSyllabusDay[] = [
+  { dayNum: 1, title: 'Introduction & Structure', level: 'Beginner', topics: ['Introduction to HTML', 'HTML Versions', 'Basic HTML Document Structure'] },
+  { dayNum: 2, title: 'Tags, Elements & Attributes', level: 'Beginner', topics: ['HTML Tags', 'HTML Elements', 'HTML Attributes'] },
+  { dayNum: 3, title: 'Document Skeleton', level: 'Beginner', topics: ['<!DOCTYPE>', '<html> Tag', '<head> and <body>'] },
+  { dayNum: 4, title: 'Text Structure', level: 'Beginner', topics: ['Headings', 'Paragraphs', 'Line Breaks'] },
+  { dayNum: 5, title: 'Breaks & Comments', level: 'Beginner', topics: ['Horizontal Rule', 'HTML Comments', 'Whitespace'] },
+  { dayNum: 6, title: 'Text Styling', level: 'Beginner', topics: ['Bold & Strong Text', 'Italic & Emphasis', 'Underline & Highlight'] },
+  { dayNum: 7, title: 'Formatting Tags', level: 'Beginner', topics: ['<small>', '<del> & <ins>', '<sub> & <sup>'] },
+  { dayNum: 8, title: 'Lists', level: 'Beginner', topics: ['Ordered Lists', 'Unordered Lists', 'Nested Lists'] },
+  { dayNum: 9, title: 'Description Lists', level: 'Beginner', topics: ['Description Lists', '<dl>', '<dt> & <dd>'] },
+  { dayNum: 10, title: 'Hyperlinks', level: 'Beginner', topics: ['Anchor Links', 'Absolute URLs', 'Relative URLs'] },
+  { dayNum: 11, title: 'Link Protocols & Targets', level: 'Intermediate', topics: ['Link Targets', 'Email Links', 'Telephone Links'] },
+  { dayNum: 12, title: 'Images', level: 'Intermediate', topics: ['Images', 'Image Attributes', 'Alternative Text'] },
+  { dayNum: 13, title: 'Figures & Captions', level: 'Intermediate', topics: ['Image Links', '<figure>', '<figcaption>'] },
+  { dayNum: 14, title: 'Tables Basics', level: 'Intermediate', topics: ['Tables', 'Table Rows & Cells', 'Table Headers'] },
+  { dayNum: 15, title: 'Table Spanning', level: 'Intermediate', topics: ['Table Captions', 'rowspan', 'colspan'] },
+  { dayNum: 16, title: 'Table Sections', level: 'Intermediate', topics: ['<thead>', '<tbody>', '<tfoot>'] },
+  { dayNum: 17, title: 'Form Basics', level: 'Intermediate', topics: ['HTML Forms', '<form> Attributes', 'Form Input'] },
+  { dayNum: 18, title: 'Inputs & Controls', level: 'Intermediate', topics: ['Text & Password Inputs', 'Email & Number Inputs', 'Date & Time Inputs'] },
+  { dayNum: 19, title: 'Choice Controls', level: 'Intermediate', topics: ['Radio Buttons', 'Checkboxes', 'File Input'] },
+  { dayNum: 20, title: 'Labels & Multiline', level: 'Intermediate', topics: ['Labels', 'Placeholder', 'Textarea'] },
+  { dayNum: 21, title: 'Menus & Actions', level: 'Advanced', topics: ['Select Dropdown', 'Option Element', 'Button Element'] },
+  { dayNum: 22, title: 'Form Submission', level: 'Advanced', topics: ['Form action', 'Form method', 'GET & POST'] },
+  { dayNum: 23, title: 'Form Constraints', level: 'Advanced', topics: ['required Attribute', 'min & max', 'pattern Attribute'] },
+  { dayNum: 24, title: 'Layout Containers', level: 'Advanced', topics: ['<div>', '<span>', 'Block vs Inline Elements'] },
+  { dayNum: 25, title: 'Semantic Page Top', level: 'Advanced', topics: ['Semantic HTML', '<header>', '<nav>'] },
+  { dayNum: 26, title: 'Semantic Body', level: 'Advanced', topics: ['<main>', '<section>', '<article>'] },
+  { dayNum: 27, title: 'Complete Semantics', level: 'Advanced', topics: ['<aside>', '<footer>', 'Complete Semantic Structure'] },
+  { dayNum: 28, title: 'Media & Frames', level: 'Advanced', topics: ['HTML5 Audio', 'HTML5 Video', '<iframe>'] },
+  { dayNum: 29, title: 'Graphics & Entities', level: 'Advanced', topics: ['Canvas', 'SVG', 'HTML Entities'] },
+  { dayNum: 30, title: 'SEO & Accessibility', level: 'Advanced', topics: ['Meta Tags', 'Accessibility & ARIA', 'SEO-Friendly HTML'] },
+];
+
+export type { HtmlCodingQuestion } from './htmlCodingPracticeData';
+export { HTML_CODING_PRACTICE_QUESTIONS } from './htmlCodingPracticeData';
+
+export interface HtmlProjectSpec {
+  id: string;
+  projectNumber: number;
+  title: string;
+  difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
+  description: string;
+  steps: Array<{ stepNumber: number; title: string; tasks: string[] }>;
+}
+
+export const HTML_PROJECTS_DATA: HtmlProjectSpec[] = [
+  {
+    id: 'html_proj_1',
+    projectNumber: 1,
+    title: 'Personal Profile Website',
+    difficulty: 'Beginner',
+    description: 'A complete multi-section personal profile portfolio webpage built with clean semantic HTML.',
+    steps: [
+      { stepNumber: 1, title: 'Create the HTML structure', tasks: ['Create index.html', 'Add <!DOCTYPE html>', 'Add <html>, <head>, and <body>', 'Add a page title'] },
+      { stepNumber: 2, title: 'Create the Header', tasks: ['Add your name', 'Add a short professional title', 'Add a profile image'] },
+      { stepNumber: 3, title: 'Create About Me', tasks: ['Add an About Me heading', 'Write a short introduction', 'Add your education details'] },
+      { stepNumber: 4, title: 'Create Skills', tasks: ['Create a skills section containing HTML, CSS, JavaScript, Python, React'] },
+      { stepNumber: 5, title: 'Create Education', tasks: ['Create a table containing Degree, College, Year, CGPA'] },
+      { stepNumber: 6, title: 'Create Projects', tasks: ['Add 3 projects with Project name, Description, Technologies used'] },
+      { stepNumber: 7, title: 'Create Contact Section', tasks: ['Add Email, Phone, Location, LinkedIn, GitHub'] },
+      { stepNumber: 8, title: 'Add Navigation', tasks: ['Create links to Home, About, Skills, Education, Projects, Contact'] },
+      { stepNumber: 9, title: 'Add Footer', tasks: ['Include Copyright, Your name, Social links'] },
+      { stepNumber: 10, title: 'Check HTML', tasks: ['Verify all tags are properly closed', 'Images have alt text', 'Links work', 'HTML structure is valid'] },
+    ],
+  },
+  {
+    id: 'html_proj_2',
+    projectNumber: 2,
+    title: 'Student Registration Form',
+    difficulty: 'Beginner',
+    description: 'A comprehensive student registration form with HTML5 constraints and rich input types.',
+    steps: [
+      { stepNumber: 1, title: 'Document Setup', tasks: ['Create the basic HTML document'] },
+      { stepNumber: 2, title: 'Header', tasks: ['Create a Student Registration heading'] },
+      { stepNumber: 3, title: 'Personal Fields', tasks: ['Add fields for Full Name, Email, Phone, Password'] },
+      { stepNumber: 4, title: 'Demographics', tasks: ['Add Date of Birth, Gender, Address'] },
+      { stepNumber: 5, title: 'Course Dropdown', tasks: ['Add course selection using <select>'] },
+      { stepNumber: 6, title: 'Hobbies', tasks: ['Add hobbies using checkboxes'] },
+      { stepNumber: 7, title: 'Gender Selection', tasks: ['Add gender using radio buttons'] },
+      { stepNumber: 8, title: 'Photo Upload', tasks: ['Add profile-picture upload'] },
+      { stepNumber: 9, title: 'Action Buttons', tasks: ['Add Submit button and Reset button'] },
+      { stepNumber: 10, title: 'HTML5 Validation', tasks: ['Add validation using required, type, min, max, pattern'] },
+    ],
+  },
+  {
+    id: 'html_proj_3',
+    projectNumber: 3,
+    title: 'College Website',
+    difficulty: 'Intermediate',
+    description: 'An informative multi-section college institutional portal layout.',
+    steps: [
+      { stepNumber: 1, title: 'Document Structure', tasks: ['Create the main HTML structure'] },
+      { stepNumber: 2, title: 'Institutional Header', tasks: ['Create header with College name and Logo'] },
+      { stepNumber: 3, title: 'Navigation Bar', tasks: ['Create navigation with Home, About, Courses, Faculty, Contact'] },
+      { stepNumber: 4, title: 'About Section', tasks: ['Create About section'] },
+      { stepNumber: 5, title: 'Courses Section', tasks: ['Create Courses section'] },
+      { stepNumber: 6, title: 'Faculty Table', tasks: ['Create a Faculty table'] },
+      { stepNumber: 7, title: 'Events Section', tasks: ['Create an Events section'] },
+      { stepNumber: 8, title: 'Gallery', tasks: ['Add an image gallery'] },
+      { stepNumber: 9, title: 'Contact Form', tasks: ['Add a Contact form'] },
+      { stepNumber: 10, title: 'Footer', tasks: ['Create the footer'] },
+    ],
+  },
+  {
+    id: 'html_proj_4',
+    projectNumber: 4,
+    title: 'Online Food Menu',
+    difficulty: 'Intermediate',
+    description: 'An interactive restaurant menu and ordering website with categorized food tables.',
+    steps: [
+      { stepNumber: 1, title: 'Restaurant Header', tasks: ['Create the restaurant header'] },
+      { stepNumber: 2, title: 'Navigation', tasks: ['Create navigation: Home, Menu, About, Contact'] },
+      { stepNumber: 3, title: 'Food Categories', tasks: ['Create categories: Starters, Main Course, Desserts, Drinks'] },
+      { stepNumber: 4, title: 'Images', tasks: ['Add food images'] },
+      { stepNumber: 5, title: 'Names', tasks: ['Add food names'] },
+      { stepNumber: 6, title: 'Descriptions', tasks: ['Add descriptions'] },
+      { stepNumber: 7, title: 'Prices', tasks: ['Add prices'] },
+      { stepNumber: 8, title: 'Order Form', tasks: ['Create a food-order form'] },
+      { stepNumber: 9, title: 'Customer Details', tasks: ['Add customer details'] },
+      { stepNumber: 10, title: 'Summary Table', tasks: ['Create an order summary table'] },
+    ],
+  },
+  {
+    id: 'html_proj_5',
+    projectNumber: 5,
+    title: 'Online Clothing Store',
+    difficulty: 'Intermediate',
+    description: 'An e-commerce clothing catalog with product cards, filters, and checkout forms.',
+    steps: [
+      { stepNumber: 1, title: 'Store Header', tasks: ['Create the store header'] },
+      { stepNumber: 2, title: 'Store Navigation', tasks: ['Create navigation: Home, Men, Women, Offers, Contact'] },
+      { stepNumber: 3, title: 'Categories', tasks: ['Create product categories'] },
+      { stepNumber: 4, title: 'Product Cards', tasks: ['Create cards with Image, Product name, Description, Price'] },
+      { stepNumber: 5, title: 'Size Selector', tasks: ['Create size selection'] },
+      { stepNumber: 6, title: 'Color Selector', tasks: ['Create color selection'] },
+      { stepNumber: 7, title: 'Cart CTA', tasks: ['Create Add to Cart button'] },
+      { stepNumber: 8, title: 'Registration Form', tasks: ['Create customer registration form'] },
+      { stepNumber: 9, title: 'Order Form', tasks: ['Create order form'] },
+      { stepNumber: 10, title: 'Summary', tasks: ['Create order summary table'] },
+    ],
+  },
+  {
+    id: 'html_proj_6',
+    projectNumber: 6,
+    title: 'Online Course Website',
+    difficulty: 'Advanced',
+    description: 'An e-learning portal with course listings, syllabus breakdown, and video players.',
+    steps: [
+      { stepNumber: 1, title: 'Website Header', tasks: ['Create the website header'] },
+      { stepNumber: 2, title: 'Course Navigation', tasks: ['Create navigation: Home, Courses, Instructors, About, Contact'] },
+      { stepNumber: 3, title: 'Course Listing', tasks: ['Create a course listing'] },
+      { stepNumber: 4, title: 'Course Card', tasks: ['Add course Name, Image, Description, Duration, Price'] },
+      { stepNumber: 5, title: 'Instructors', tasks: ['Create instructor information'] },
+      { stepNumber: 6, title: 'Syllabus', tasks: ['Add course syllabus using lists'] },
+      { stepNumber: 7, title: 'Lecture Video', tasks: ['Add course video using <video>'] },
+      { stepNumber: 8, title: 'Registration Form', tasks: ['Create student registration form'] },
+      { stepNumber: 9, title: 'Enrollment Form', tasks: ['Create course enrollment form'] },
+      { stepNumber: 10, title: 'Footer', tasks: ['Create footer and social links'] },
+    ],
+  },
+  {
+    id: 'html_proj_7',
+    projectNumber: 7,
+    title: 'Travel Website',
+    difficulty: 'Advanced',
+    description: 'A travel agency portal with destination galleries, package comparison tables, and booking forms.',
+    steps: [
+      { stepNumber: 1, title: 'Travel Structure', tasks: ['Create the travel website structure'] },
+      { stepNumber: 2, title: 'Navigation', tasks: ['Create navigation: Home, Destinations, Packages, Gallery, Contact'] },
+      { stepNumber: 3, title: 'Destination Section', tasks: ['Create destination section'] },
+      { stepNumber: 4, title: 'Images', tasks: ['Add destination images'] },
+      { stepNumber: 5, title: 'Packages', tasks: ['Create travel packages'] },
+      { stepNumber: 6, title: 'Comparison Table', tasks: ['Create package comparison table'] },
+      { stepNumber: 7, title: 'Booking Form', tasks: ['Create booking form'] },
+      { stepNumber: 8, title: 'Booking Inputs', tasks: ['Add date and number-of-person fields'] },
+      { stepNumber: 9, title: 'Dropdown', tasks: ['Add destination dropdown'] },
+      { stepNumber: 10, title: 'Contact & Footer', tasks: ['Create contact section and footer'] },
+    ],
+  },
+  {
+    id: 'html_proj_8',
+    projectNumber: 8,
+    title: 'Job Portal',
+    difficulty: 'Advanced',
+    description: 'A career portal with job listings, candidate registration, resume upload, and application forms.',
+    steps: [
+      { stepNumber: 1, title: 'Homepage', tasks: ['Create the Job Portal homepage'] },
+      { stepNumber: 2, title: 'Navigation', tasks: ['Create navigation: Home, Jobs, Companies, Login, Register'] },
+      { stepNumber: 3, title: 'Listings', tasks: ['Create job listings'] },
+      { stepNumber: 4, title: 'Job Card Details', tasks: ['For each job add: Job title, Company, Location, Skills, Salary'] },
+      { stepNumber: 5, title: 'Categories', tasks: ['Create job categories'] },
+      { stepNumber: 6, title: 'Search Form', tasks: ['Create a job-search form'] },
+      { stepNumber: 7, title: 'Registration Form', tasks: ['Create candidate registration form'] },
+      { stepNumber: 8, title: 'Resume Upload', tasks: ['Create a resume-upload field'] },
+      { stepNumber: 9, title: 'Application Form', tasks: ['Create a job application form'] },
+      { stepNumber: 10, title: 'Details Page', tasks: ['Create a job details page'] },
+    ],
+  },
+  {
+    id: 'html_proj_9',
+    projectNumber: 9,
+    title: 'Student Placement Preparation Website',
+    difficulty: 'Advanced',
+    description: 'A full career/placement preparation portal with programming roadmaps, interview prep, and coding practice.',
+    steps: [
+      { stepNumber: 1, title: 'Homepage', tasks: ['Create website title, introduction, navigation'] },
+      { stepNumber: 2, title: 'Programming Languages', tasks: ['Create list of HTML, CSS, JavaScript, Python, Java, C, C++'] },
+      { stepNumber: 3, title: 'Language Details', tasks: ['Show description, difficulty, topics, career opportunities for each language'] },
+      { stepNumber: 4, title: 'Learning Roadmap', tasks: ['Create a roadmap: Beginner, Intermediate, Advanced'] },
+      { stepNumber: 5, title: 'Coding Practice', tasks: ['Create practice categories: Basic, Intermediate, Advanced'] },
+      { stepNumber: 6, title: 'Interview Preparation', tasks: ['Create sections for Technical questions, HR questions, Coding questions'] },
+      { stepNumber: 7, title: 'Tests', tasks: ['Create a test-selection page'] },
+      { stepNumber: 8, title: 'Resume Preparation', tasks: ['Create form for Name, Education, Skills, Projects, Certifications'] },
+      { stepNumber: 9, title: 'Job Roles Table', tasks: ['Create table with Job role, Required skills, Average difficulty, Technologies'] },
+      { stepNumber: 10, title: 'Contact', tasks: ['Create feedback and contact form'] },
+    ],
+  },
+];
